@@ -41,4 +41,4 @@ The agent is pure Python standard library: 0.1 ms per word, no GPU, no model cal
 
 Right answers a few words early make voice and chat shopping feel instant, without the wrong-product moments that stop stores trusting agents to act early.
 
-Repo: github.com/amantebriwal4321/halfsaid · Demo: halfsaid.vercel.app
+Repo: github.com/amantebriwal4321/halfsaid · Demo: halfsaid-agentx.vercel.app

@@ -4,7 +4,7 @@
 
 Entry for **AgentX: The Agentic Commerce Challenge**, Techfest IIT Bombay 2026, Challenge 1: Anticipatory Commerce. Team Tebriwal Labs.
 
-- Live demo: https://halfsaid.vercel.app
+- Live demo: https://halfsaid-agentx.vercel.app
 - Abstract: [docs/ABSTRACT.md](docs/ABSTRACT.md)
 - Architecture note: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Dev-set outputs: [outputs/](outputs)
