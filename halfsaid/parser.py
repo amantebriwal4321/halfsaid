@@ -230,7 +230,9 @@ def parse(words):
                         last_field = "size"
                 if end_wi == last_word:
                     last_tok = toks[j - 1][0]
-                    if val < 100:
+                    if toks[j - 1][2]:
+                        pass                                    # "six," is closed by the comma
+                    elif val < 100:
                         r.open_fields.update({"max_price", "size"})
                     elif _num_token(last_tok) is None and not toks[j - 1][2]:
                         r.open_fields.add("max_price")   # "two thousand" may still become "two thousand five hundred"
