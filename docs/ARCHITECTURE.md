@@ -1,13 +1,16 @@
 # Architecture (one page)
 
 ```
- word ──► parser.parse(prefix) ──► Reading ──► Agent.observe ──► {filters, confidence, commit?}
-            │  tokens + numbers      │ filters (last mention wins)     │
-            │  phrase table          │ open_fields / open_phrase       ├─ first category word → tools.search(category, k=100)  [1 counted search]
-            │  correction markers    │ pending_correction              ├─ local narrowing with stable filters (no search)
-                                                                        ├─ confidence = 1/|candidates| × calm factors
-                                                                        └─ commit if 1 left, calm, ≥ threshold, confirm-on-pause
- end ──► Agent.finish ──► full re-parse ──► re-check committed product ──► relax filters if empty ──► (optional) Groq fallback
+each word
+  └─ parser.parse(prefix)      tokens, number phrases, phrase table, correction markers
+       └─ Reading               filters (last mention wins), open fields, open phrase, pending correction
+            └─ Agent.observe
+                 ├─ first category word: tools.search(category, k=100)    1 counted search
+                 ├─ narrow locally with stable filters                     no search
+                 ├─ confidence = 1/|candidates| x calm factors
+                 └─ commit if 1 left, calm, over threshold, confirm-on-pause
+end of request
+  └─ Agent.finish: full re-parse, re-check committed product, relax if empty, optional Groq fallback
 ```
 
 ## Modules
