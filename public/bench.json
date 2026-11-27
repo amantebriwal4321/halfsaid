@@ -1,0 +1,85 @@
+{
+ "dev": {
+  "requests": 300,
+  "accuracy": 1.0,
+  "wrong_commits": 8,
+  "earliness": 0.15144089930338078,
+  "early_words": 2.0233333333333334,
+  "searches": 1.0033333333333334,
+  "score": 46.41312062486952,
+  "by_tag": {
+   "plain": {
+    "n": 177,
+    "accuracy": 1.0,
+    "wrong": 0,
+    "earliness": 0.1749304875177258,
+    "score": 50.495829251063554
+   },
+   "correction": {
+    "n": 55,
+    "accuracy": 1.0,
+    "wrong": 8,
+    "earliness": 0.10633241457205285,
+    "score": 31.79812669250499
+   },
+   "late_constraint": {
+    "n": 50,
+    "accuracy": 1.0,
+    "wrong": 0,
+    "earliness": 0.10350701055947388,
+    "score": 46.210420633568425
+   },
+   "code_mixed": {
+    "n": 25,
+    "accuracy": 1.0,
+    "wrong": 1,
+    "earliness": 0.18303241203241202,
+    "score": 46.98194472194472
+   }
+  }
+ },
+ "stress": {
+  "requests": 150,
+  "accuracy": 1.0,
+  "wrong_commits": 5,
+  "earliness": 0.1295271797918857,
+  "early_words": 1.5333333333333334,
+  "searches": 1.0,
+  "score": 44.43829745417981,
+  "by_tag": {
+   "plain": {
+    "n": 69,
+    "accuracy": 1.0,
+    "wrong": 0,
+    "earliness": 0.10805269609617436,
+    "score": 46.48316176577046
+   },
+   "correction": {
+    "n": 27,
+    "accuracy": 1.0,
+    "wrong": 5,
+    "earliness": 0.08264959743717915,
+    "score": 26.440457327712235
+   },
+   "late_constraint": {
+    "n": 32,
+    "accuracy": 1.0,
+    "wrong": 0,
+    "earliness": 0.15610784487163162,
+    "score": 49.366470692297895
+   },
+   "code_mixed": {
+    "n": 22,
+    "accuracy": 1.0,
+    "wrong": 0,
+    "earliness": 0.2157477623386714,
+    "score": 52.94486574032028
+   }
+  }
+ },
+ "baseline": {
+  "score": 20.0,
+  "accuracy": 0.527
+ },
+ "oracle_earliness": 0.163
+}

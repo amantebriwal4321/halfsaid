@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HalfSaid · finds it before you finish</title>
+<meta name="description" content="An anticipatory shopping agent that predicts filters from a half-said request and commits early, without committing wrong.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg"></div>
+<header class="top">
+  <div class="brand"><span class="logo">½</span><div><b>HalfSaid</b><small>finds it before you finish</small></div></div>
+  <nav><a href="#demo">Live demo</a><a href="#bench">Benchmark</a><a href="#how">How it works</a><a href="https://github.com/amantebriwal4321/halfsaid" target="_blank" rel="noopener">GitHub</a></nav>
+</header>
+
+<section class="hero">
+  <div class="pill">Techfest IIT Bombay · AgentX · Challenge 1: Anticipatory Commerce</div>
+  <h1>A good sales assistant walks to the shelf<br><span class="grad">before you finish the sentence.</span></h1>
+  <p class="lede">HalfSaid listens one word at a time, guesses your filters, searches once, and shows the product the moment it is safe. Corrections, late constraints and Hinglish included.</p>
+  <div class="kpis" id="kpis">
+    <div><b id="k-score">46.4</b><span>dev score<br>baseline 20.0</span></div>
+    <div><b id="k-acc">100%</b><span>final accuracy<br>baseline 52.7%</span></div>
+    <div><b id="k-search">1.00</b><span>searches per request<br>0 wasted</span></div>
+    <div><b id="k-lat">0.1 ms</b><span>per word<br>no GPU, no API</span></div>
+  </div>
+</section>
+
+<section id="demo" class="card demo">
+  <div class="demo-head">
+    <div class="inputwrap">
+      <input id="q" spellcheck="false" placeholder="Type or speak a shopping request…" value="hey, do you have any black oops, grey size M hooded sweatshirt by Urbanyx, for under 1.1k for the gym">
+      <button id="mic" title="Speak (Chrome)" class="ghost">🎙</button>
+      <button id="play" class="primary">Stream it ▶</button>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div class="knobs">
+      <label>Search limit <input type="range" id="lim" min="1" max="5" value="3"><em id="limv">3</em></label>
+      <label>Commit threshold <input type="range" id="thr" min="10" max="100" value="70"><em id="thrv">0.70</em></label>
+      <label>Confirm on pause <select id="conf"><option value="clause" selected>on clause end</option><option value="none">off</option><option value="always">always</option></select></label>
+      <label>Speed <select id="spd"><option value="420">calm</option><option value="260" selected>normal</option><option value="120">fast</option></select></label>
+    </div>
+  </div>
+
+  <div class="stream" id="stream"><span class="hint">Words appear here one at a time, the way a shopper speaks them.</span></div>
+
+  <div class="grid">
+    <div class="panel">
+      <h3>What it has heard</h3>
+      <div class="chips" id="chips"></div>
+      <div class="meter"><div class="meter-top"><span>Confidence</span><b id="confv">0.00</b></div><div class="bar"><i id="confbar"></i><s style="left:70%" id="thrmark"></s></div></div>
+      <div class="statrow">
+        <div><b id="cands">–</b><span>candidates left</span></div>
+        <div><b id="srch">0</b><span>searches</span></div>
+        <div><b id="state">listening</b><span>state</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Shelf</h3>
+      <div id="shelf" class="shelf"><div class="empty">The shelf fills after the first category word.</div></div>
+    </div>
+  </div>
+  <div id="verdict" class="verdict"></div>
+</section>
+
+<section id="bench" class="card">
+  <h2>Benchmark</h2>
+  <p class="sub">Official <code>evaluate.py</code> from the starter kit, unchanged. Dev set is 300 requests. The stress set is 150 synthetic requests with wording that is not in dev (trainers, windcheater, kurti, topi, "scratch that", Hindi numbers).</p>
+  <div class="benchgrid">
+    <div class="bigstat"><span>Dev score</span><b id="b-dev">–</b><em>baseline <i id="b-base">20.0</i></em></div>
+    <div class="bigstat"><span>Wrong commits</span><b id="b-wrong">–</b><em>out of 300 requests</em></div>
+    <div class="bigstat"><span>Earliness</span><b id="b-early">–</b><em>best possible 16.3%</em></div>
+    <div class="bigstat"><span>Stress score</span><b id="b-stress">–</b><em>unseen wording</em></div>
+  </div>
+  <table class="tags" id="tagtable"><thead><tr><th>Slice</th><th>n</th><th>Accuracy</th><th>Wrong</th><th>Earliness</th><th>Score</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="how" class="card how">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><i>1</i><h4>Read the prefix</h4><p>An incremental parser re-reads every word so far: catalogue vocab, 120+ synonyms, Hinglish, number words like "forty five hundred", "1.5k", "saadhe teen hazaar". Last mention wins, so "black, oops, grey" just works.</p></div>
+    <div><i>2</i><h4>Know what is unfinished</h4><p>"under four" might become "under four thousand five hundred". "extra" might become "extra large". Open fields are dropped from the query, which only widens the set. It never narrows on half a phrase.</p></div>
+    <div><i>3</i><h4>Search once</h4><p>On the first category word it runs one counted search for that category and narrows locally after that. Re-search only if the category itself is corrected. The search budget is a knob.</p></div>
+    <div><i>4</i><h4>Commit when calm</h4><p>Commit only when one product survives and nothing is pending: no open phrase, no correction waiting for its value. If the deciding word ends a clause, wait one word, since that is where "sorry, I meant" shows up.</p></div>
+    <div><i>5</i><h4>Check at the end</h4><p><code>finish()</code> re-reads the full request and re-checks the shown product against every final filter. An optional LLM fallback (Groq) handles wording the rules have never seen.</p></div>
+  </div>
+</section>
+
+<footer>Built by Tebriwal Labs for AgentX, Techfest IIT Bombay 2026. Catalogue and brands are fictional, from the Rezolve starter kit. MIT licensed.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

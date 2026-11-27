@@ -1,0 +1,3 @@
+{
+  "functions": { "api/run.py": { "includeFiles": "{halfsaid/**,kit/catalogue.csv,kit/search.py}" } }
+}

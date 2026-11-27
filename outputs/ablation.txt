@@ -1,0 +1,7 @@
+commit policy ablation on dev.jsonl (score / wrong commits / earliness)
+confirm=none      44.2  | wrong commits       15 in 15 requests  | 15.3% of the request
+confirm=clause    46.4  | wrong commits       8 in 8 requests  | 15.1% of the request
+confirm=always    44.7  | wrong commits       3 in 3 requests  | 9.5% of the request
+max_searches=1    46.3  | searches/request    1.00   (wasted 0.00)
+max_searches=2    46.4  | searches/request    1.00   (wasted 0.00)
+max_searches=3    46.4  | searches/request    1.00   (wasted 0.00)

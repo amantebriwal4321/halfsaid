@@ -1,0 +1,19 @@
+agent               /workspace/halfsaid/agent_entry.py
+requests            150   (stress.jsonl)
+accuracy            1.000   (baseline 0.367)
+wrong commits       5 in 5 requests
+earliness           1.53 words before the end (13.0% of the request, best possible 0.0%)
+searches/request    1.00   (wasted 0.00)
+latency             0.08 ms/word, p95 0.32 ms
+SCORE               44.4   (baseline 14.2)
+
+by tag              n    accuracy  wrong  earliness  score
+  code_mixed          22    1.000      0     21.6%    52.9
+  correction          27    1.000      5      8.3%    26.4
+  late_constraint     32    1.000      0     15.6%    49.4
+  plain               69    1.000      0     10.8%    46.5
+
+filters you reported at the last word, vs the gold ones (150 requests):
+  category 1.00  colour 1.00  size 1.00  brand 1.00  max_price 1.00
+
+per-request results: /workspace/halfsaid/outputs/stress_results.jsonl
