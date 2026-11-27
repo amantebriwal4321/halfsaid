@@ -10,7 +10,7 @@ const PRESETS = [
   ["Number words","get me Kudova green running sneakers for under two thousand five hundred, size 6 UK, wait, I meant size 8 UK as a gift"],
   ["Unseen words","could you pull up Pacevo trainers in red, size nine, nothing above five grand"],
 ];
-let timer = null, run = null;
+let timer = null, run = null, shown = new Set();
 
 function knobs(){return {max_searches:+$("#lim").value, threshold:+$("#thr").value/100, confirm:$("#conf").value}}
 $("#lim").oninput = e => $("#limv").textContent = e.target.value;
@@ -28,7 +28,8 @@ function chips(step, prevVals){
 
 function prodCard(p, win){
   const sw = COLOURS[p.colour]||"#444";
-  return `<div class="prod ${win?"win":""}"><div class="sw" style="background:${sw}">${ICON[p.category]||"🛍"}</div><div><b>${p.title}</b><small>${p.product_id} · ${p.size?("size "+p.size+" · "):""}${p.brand}</small></div><div class="pr">₹${p.price.toLocaleString("en-IN")}</div></div>`;
+  const fresh = !shown.has(p.product_id); shown.add(p.product_id);
+  return `<div class="prod ${win?"win":""} ${fresh?"new":""}"><div class="sw" style="background:${sw}">${ICON[p.category]||"🛍"}</div><div><b>${p.title}</b><small>${p.product_id} · ${p.size?("size "+p.size+" · "):""}${p.brand}</small></div><div class="pr">₹${p.price.toLocaleString("en-IN")}</div></div>`;
 }
 
 function render(i){
@@ -40,7 +41,7 @@ function render(i){
   st.mentions.forEach(([f,v,s,e])=>{for(let k=Math.max(0,s);k<=e;k++){cls[k].push("f-"+f); if(lastByField[f]!==e) cls[k].push("dead")}});
   (st.corrections||[]).forEach(([s,e])=>{for(let k=s;k<=e;k++) cls[k].push("corr")});
   const cw = run.commit_word ? run.commit_word-1 : -1;
-  $("#stream").innerHTML = words.slice(0,i+1).map((w,k)=>`<span class="w ${cls[k].join(" ")} ${k===cw?"commit":""} ${cw>=0&&k>cw?"after":""}">${w}</span>`).join("");
+  $("#stream").innerHTML = words.slice(0,i+1).map((w,k)=>`<span class="w ${cls[k].join(" ")} ${k===i?"new":""} ${k===cw&&i>=cw?"commit":""} ${cw>=0&&k>cw?"after":""}">${w}</span>`).join("");
   const prev = {}; run.steps.slice(0,i+1).forEach(s=>Object.entries(s.filters).forEach(([k,v])=>{(prev[k]=prev[k]||[]); if(!prev[k].includes(v)) prev[k].push(v)}));
   chips(st, prev);
   $("#confv").textContent = st.confidence.toFixed(2);
@@ -80,7 +81,7 @@ async function play(){
     run = await r.json(); if(run.error) throw new Error(run.error);
   }catch(e){$("#stream").innerHTML=`<span class="hint">Error: ${e.message}</span>`;$("#play").textContent="Stream it ▶";return}
   $("#play").textContent="Stream it ▶";
-  let i=0; render(0);
+  shown = new Set(); let i=0; render(0);
   timer = setInterval(()=>{i++; if(i>=run.steps.length){clearInterval(timer); verdict(); return} render(i)}, +$("#spd").value);
 }
 $("#play").onclick = play;
